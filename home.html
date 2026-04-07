@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - WIT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="stylesheet.css">
+    <style>
+        .greeting-text {
+            display: block;
+            font-size: 1.1rem;
+            color: #ff8400; 
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-transform: capitalize;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        }
+
+        
+        .logout-btn-nav {
+            color: #ff4d4d !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="site-container">
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> Western Institute of Technology
+        </div>
+        <ul class="nav-links">
+            
+            <li><a href="about.html"><i class="fa fa-user"></i> About Us</a></li>
+            <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact Us</a></li>
+            <li><a href="campus.html"><i class="fa fa-map-marker-alt"></i> Our Campus</a></li>
+            <li><a href="#" onclick="logoutUser()" class="logout-btn-nav"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="home-page-container">
+        <div class="hero">
+            <div class="hero-content">
+                <div id="welcome-banner" class="greeting-text"></div>
+                <span class="sub-headline">THE BEST UNIVERSITY OF THE STATE</span>
+                <h1 class="main-headline">Western Institute of Technology</h1>
+            </div>
+        </div>
+
+        <div class="quick-links-section">
+            <div class="links-grid">
+                <a href="aboutus.html" class="quick-link-card">
+                    <i class="fa fa-university" style="color: #f39c12;"></i>
+                    <div class="link-text">
+                        <h3>About us</h3>
+                        <p>More Info</p>
+                    </div>
+                </a>
+
+                <a href="contact.html" class="quick-link-card">
+                    <i class="fa fa-graduation-cap" style="color: #f39c12;"></i>
+                    <div class="link-text">
+                        <h3>Contact Us</h3>
+                        <p>Getting Diploma</p>
+                    </div>
+                </a>
+
+                <a href="events.html" class="quick-link-card">
+                    <i class="fa fa-football-ball" style="color: #f39c12;"></i>
+                    <div class="link-text">
+                        <h3>Events</h3>
+                        <p>View Calendar</p>
+                    </div>
+                </a>
+
+                <a href="campus.html" class="quick-link-card">
+                    <i class="fa fa-sitemap" style="color: #f39c12;"></i>
+                    <div class="link-text">
+                        <h3>Campus</h3>
+                        <p>Location</p>
+                    </div>
+                </a>
+
+                <a href="academic.html" class="quick-link-card">
+                    <i class="fa fa-sitemap" style="color: #f39c12;"></i>
+                    <div class="link-text">
+                        <h3>Academic</h3>
+                        <p>Programs</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div class="footer-strip"></div>
+
+    <script>
+        
+        window.onload = function() {
+            const fname = localStorage.getItem("firstName");
+            const lname = localStorage.getItem("lastName");
+            const bdate = localStorage.getItem("birthDate");
+            const gender = localStorage.getItem("gender");
+
+            if (fname && lname) {
+                document.getElementById("welcome-banner").innerText = 
+                    `Welcome back, ${fname} ${lname}! (Born: ${bdate}, Gender: ${gender})`;
+            }
+        };
+
+        
+        function logoutUser() {
+            if(confirm("Are you sure you want to logout?")) {
+                localStorage.removeItem("firstName");
+                localStorage.removeItem("lastName");
+                localStorage.removeItem("birthDate");
+                localStorage.removeItem("gender");
+                
+                
+                window.location.href = "index.html"; 
+            }
+        }
+    </script>
+
+</body>
+</html>

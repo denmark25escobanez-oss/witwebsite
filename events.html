@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Events - WIT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="stylesheet.css">
+    <style>
+        .event-image-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .event-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.3s ease;
+        }
+        .event-card:hover img {
+            transform: scale(1.05);
+        }
+
+        :root {
+            --primary-color: #ffd700;
+        }
+
+        .events-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding-bottom: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .event-action-btn {
+            margin-top: 15px;
+            padding: 10px 22px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 5px;
+            color: black; 
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .event-action-btn.outline {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .event-action-btn:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .heavy-glass-card {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .button-container {
+            text-align: center;
+            padding: 40px 0;
+            margin: 0 auto;
+            max-width: fit-content;
+        }
+
+        .special-back-btn {
+            background: #ffd700;
+            color: black;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .special-back-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+        
+        @media (min-width: 768px) {
+            .heavy-glass-card {
+                flex-direction: row;
+                align-items: center;
+                gap: 30px;
+            }
+            .event-image-container {
+                width: 250px;
+                height: 150px;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body class="about-bg">
+
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-university"></i> <span>WIT</span></div>
+        <ul class="nav-links">
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="academic.html">ACADEMIC</a></li>
+            <li><a href="events.html" class="active">EVENTS</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="index.html" class="logout-link"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    <header class="about-header" style="text-align: center; padding: 60px 20px;">
+        <h1 style="color: white; text-transform: uppercase; letter-spacing: 2px;">University Events</h1>
+        <p style="color: #ffd700; font-weight: bold;">DISCOVER WHAT'S HAPPENING ON CAMPUS</p>
+    </header>
+
+    <main class="events-container">
+        <div class="events-grid" id="eventsGrid">
+            
+            <div class="heavy-glass-card event-card">
+                <div class="event-image-container">
+                    <img src="pic5.jpg" alt="Midterm Schedule">
+                </div>
+                <div class="event-date" style="text-align: center; min-width: 60px;">
+                    <span style="display: block; font-size: 0.8rem; color: #ffd700;">JAN</span>
+                    <strong style="font-size: 1.5rem; color: white;">27</strong>
+                </div>
+                <div class="event-info">
+                    <h3>Midterm Examination Week</h3>
+                    <p><i class="far fa-clock"></i> Jan 27, 28, 29, 30, 31</p>
+                    <p><i class="fas fa-map-marker-alt"></i> RTS Campus, Iloilo City</p>
+                    <a href="pic5.jpg" target="_blank" class="event-action-btn" style="text-decoration: none; display: inline-block;">View Full Schedule</a>
+                </div>
+            </div>
+
+            <div class="heavy-glass-card event-card">
+                <div class="event-image-container">
+                    <img src="pic1.jpg" alt="Pre-Final Schedule">
+                </div>
+                <div class="event-date" style="text-align: center; min-width: 60px;">
+                    <span style="display: block; font-size: 0.8rem; color: #ffd700;">MAR</span>
+                    <strong style="font-size: 1.5rem; color: white;">16</strong>
+                </div>
+                <div class="event-info">
+                    <h3>Pre-Final Examination Week</h3>
+                    <p><i class="far fa-clock"></i> March 16, 17, 19, 21</p>
+                    <p><i class="fas fa-map-marker-alt"></i> College of Engineering</p>
+                    <a href="pic1.jpg" target="_blank" class="event-action-btn" style="text-decoration: none; display: inline-block;">View Full Schedule</a>
+                </div>
+            </div>
+
+            <div class="heavy-glass-card event-card">
+                <div class="event-image-container">
+                    <img src="pic9.jpg" alt="Holiday Notice">
+                </div>
+                <div class="event-date" style="text-align: center; min-width: 60px;">
+                    <span style="display: block; font-size: 0.8rem; color: #ffd700;">APR</span>
+                    <strong style="font-size: 1.5rem; color: white;">01</strong>
+                </div>
+                <div class="event-info">
+                    <h3>Holy Week Break 2026</h3>
+                    <p><i class="far fa-calendar-alt"></i> April 01 - April 05</p>
+                    <p><i class="fas fa-info-circle"></i> No Classes / Campus Closed</p>
+                    <a href="pic9.jpg" target="_blank" class="event-action-btn outline" style="text-decoration: none; display: inline-block;">Holiday Notice</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="button-container">
+        <a href="home.html" class="special-back-btn">
+            <i class="fa fa-home"></i> BACK TO HOME
+        </a>
+    </div>
+
+</body>
+</html>
